@@ -1,0 +1,19 @@
+@startuml
+title Sequence - Sell Single Tickets to a Group
+actor Employee
+participant SkiResortApplication as App
+participant SkiResortBusinessLogic as BL
+participant SkiResortDAL as DAL
+database MySQL
+Employee -> App: Select single-ticket sale
+App -> Employee: Request customer IDs and ticket date
+Employee --> App: Submit group details
+App -> BL: sell_single_tickets(sale_data)
+BL -> BL: Validate sale data
+BL -> DAL: call_procedure(single-ticket sale, arguments)
+DAL -> MySQL: Execute stored procedure
+MySQL --> DAL: Sale result / error
+DAL --> BL: Return result
+BL --> App: Return outcome
+App --> Employee: Display confirmation or error
+@enduml

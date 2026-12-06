@@ -1,0 +1,19 @@
+@startuml
+title Class Diagram - SkiResortBusinessLogic
+class SkiResortBusinessLogic {
+  - dal: SkiResortDAL
+  + add_trail(trail_data): result
+  + sell_season_pass(sale_data): result
+  + sell_single_tickets(sale_data): result
+  + generate_sales_report(report_filters): rows
+  + generate_daily_snow_report(report_date): rows
+  - _require_fields(data, fields): void
+}
+SkiResortBusinessLogic --> SkiResortDAL : requests data operations
+note right of SkiResortBusinessLogic
+Contains validation and
+workflow/business rules.
+Does not communicate with
+the user or connect to MySQL.
+end note
+@enduml

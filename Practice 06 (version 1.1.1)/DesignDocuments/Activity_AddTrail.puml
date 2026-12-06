@@ -1,0 +1,24 @@
+@startuml
+title Activity - Add a Trail
+start
+:Manager selects "Add a trail";
+:Application requests trail details;
+:Manager enters trail name, difficulty, and status;
+:Application sends details to Business Logic;
+:Business Logic validates required fields;
+if (Details valid?) then (yes)
+  :Business Logic asks DAL to execute add-trail procedure;
+  :DAL sends request to MySQL;
+  if (Database operation successful?) then (yes)
+    :DAL returns result;
+    :Business Logic returns success;
+    :Application displays confirmation;
+  else (no)
+    :DAL returns database error;
+    :Application displays error;
+  endif
+else (no)
+  :Application displays validation error;
+endif
+stop
+@enduml

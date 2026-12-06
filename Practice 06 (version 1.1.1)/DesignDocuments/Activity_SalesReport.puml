@@ -1,0 +1,21 @@
+@startuml
+title Activity - Generate Pass and Ticket Sales Report
+start
+:Manager selects "Sales report";
+:Application requests start and end dates;
+:Manager enters date range;
+:Application sends filters to Business Logic;
+:Business Logic validates date range;
+if (Date range valid?) then (yes)
+  :Business Logic asks DAL for all-inclusive pass and ticket sales;
+  :DAL executes report procedure/query in MySQL;
+  :DAL returns report rows;
+  :Business Logic returns report data;
+  :Application formats data as a visual report;
+  :Application exports report in a PowerPoint-friendly format;
+  :Application confirms export location;
+else (no)
+  :Application displays validation error;
+endif
+stop
+@enduml

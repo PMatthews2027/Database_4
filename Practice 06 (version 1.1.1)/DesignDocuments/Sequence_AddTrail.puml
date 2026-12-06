@@ -1,0 +1,19 @@
+@startuml
+title Sequence - Add a Trail
+actor Manager
+participant SkiResortApplication as App
+participant SkiResortBusinessLogic as BL
+participant SkiResortDAL as DAL
+database MySQL
+Manager -> App: Select add trail
+App -> Manager: Request trail details
+Manager --> App: Submit details
+App -> BL: add_trail(trail_data)
+BL -> BL: Validate required fields
+BL -> DAL: call_procedure(add trail, arguments)
+DAL -> MySQL: Execute stored procedure
+MySQL --> DAL: Result / error
+DAL --> BL: Return result
+BL --> App: Return outcome
+App --> Manager: Display confirmation or error
+@enduml

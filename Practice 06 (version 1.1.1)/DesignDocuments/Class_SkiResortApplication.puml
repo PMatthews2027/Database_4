@@ -1,0 +1,22 @@
+@startuml
+title Class Diagram - SkiResortApplication
+class SkiResortApplication {
+  - dal: SkiResortDAL
+  - business_logic: SkiResortBusinessLogic
+  + run(): void
+  + connect_to_database(): void
+  + show_menu(): void
+  + add_trail_screen(): void
+  + sell_season_pass_screen(): void
+  + sell_single_ticket_screen(): void
+  + sales_report_screen(): void
+  + snow_report_screen(): void
+  - _read_customer_ids(): list
+}
+SkiResortApplication --> SkiResortBusinessLogic : calls workflows
+SkiResortApplication --> SkiResortDAL : creates / closes connection
+note right of SkiResortApplication
+Only class that communicates
+with the user.
+end note
+@enduml

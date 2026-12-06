@@ -1,0 +1,21 @@
+@startuml
+title Activity - Generate Daily Snow Report
+start
+:Employee selects "Daily snow report";
+:Application requests report date;
+:Employee enters report date;
+:Application sends date to Business Logic;
+:Business Logic validates date;
+if (Date valid?) then (yes)
+  :Business Logic asks DAL for currently open trails;
+  :DAL executes open-trails query/procedure in MySQL;
+  :DAL returns trail data;
+  :Business Logic returns report data;
+  :Application formats trail status as a visual report;
+  :Application exports the report for customers;
+  :Application confirms export location;
+else (no)
+  :Application displays validation error;
+endif
+stop
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+title Sequence - Generate Pass and Ticket Sales Report
+actor Manager
+participant SkiResortApplication as App
+participant SkiResortBusinessLogic as BL
+participant SkiResortDAL as DAL
+database MySQL
+Manager -> App: Select sales report
+App -> Manager: Request start/end dates
+Manager --> App: Submit date range
+App -> BL: generate_sales_report(filters)
+BL -> BL: Validate date range
+BL -> DAL: call_procedure(sales report, dates)
+DAL -> MySQL: Execute report procedure/query
+MySQL --> DAL: Pass and ticket sales rows
+DAL --> BL: Return rows
+BL --> App: Return report data
+App -> App: Format chart/report and export
+App --> Manager: Show export confirmation
+@enduml

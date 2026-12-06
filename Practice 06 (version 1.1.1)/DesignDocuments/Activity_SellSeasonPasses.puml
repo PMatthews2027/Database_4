@@ -1,0 +1,23 @@
+@startuml
+title Activity - Sell Season Passes to a Group
+start
+:Employee selects "Sell season passes";
+:Application requests customer IDs and sale date;
+:Employee enters group information;
+:Application sends sale data to Business Logic;
+:Business Logic validates data and customer list;
+if (Valid group and date?) then (yes)
+  :Business Logic asks DAL to execute season-pass sale procedure;
+  :DAL sends procedure call to MySQL;
+  if (Sale succeeds?) then (yes)
+    :DAL returns sale result;
+    :Business Logic returns result;
+    :Application displays sale confirmation;
+  else (no)
+    :Application displays database/sale error;
+  endif
+else (no)
+  :Application displays validation error;
+endif
+stop
+@enduml

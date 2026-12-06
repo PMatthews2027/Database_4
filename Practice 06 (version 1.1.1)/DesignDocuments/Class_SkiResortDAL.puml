@@ -1,0 +1,16 @@
+@startuml
+title Class Diagram - SkiResortDAL
+class SkiResortDAL {
+  - connection
+  + connect(host, database, username, password, port): bool
+  + is_connected(): bool
+  + execute_query(sql, parameters): rows
+  + execute_non_query(sql, parameters): int
+  + call_procedure(procedure_name, arguments): results
+  + close(): void
+}
+note right of SkiResortDAL
+Only class that communicates
+with the MySQL database.
+end note
+@enduml

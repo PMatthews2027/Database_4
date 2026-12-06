@@ -1,0 +1,20 @@
+@startuml
+title Sequence - Generate Daily Snow Report
+actor Employee
+participant SkiResortApplication as App
+participant SkiResortBusinessLogic as BL
+participant SkiResortDAL as DAL
+database MySQL
+Employee -> App: Select daily snow report
+App -> Employee: Request report date
+Employee --> App: Submit date
+App -> BL: generate_daily_snow_report(date)
+BL -> BL: Validate date
+BL -> DAL: call_procedure(open trails report, date)
+DAL -> MySQL: Query currently open trails
+MySQL --> DAL: Open-trail rows
+DAL --> BL: Return rows
+BL --> App: Return report data
+App -> App: Format visual trail report and export
+App --> Employee: Show export confirmation
+@enduml
